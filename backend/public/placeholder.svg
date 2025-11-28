@@ -1,0 +1,7 @@
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="800" fill="#e0e0e0"/>
+  <circle cx="400" cy="350" r="80" fill="#999"/>
+  <text x="400" y="500" font-size="40" font-family="Arial" text-anchor="middle" fill="#666">
+    Camiseta de Fútbol
+  </text>
+</svg>

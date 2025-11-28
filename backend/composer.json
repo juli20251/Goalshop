@@ -1,0 +1,13 @@
+{
+    "name": "goalshop/backend",
+    "description": "backend goalshop",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "juli20251",
+            "email": "juliplay708@gmail.com"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {}
+}

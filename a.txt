@@ -1,0 +1,218 @@
+PROYECTO DE FUTBOL
+ Documentación del Proyecto: GoalShop — 
+Ecommerce de Camisetas de Fútbol
+ Esta documentación describe el objetivo, alcance, arquitectura, 
+funcionalidades, seguridad, operaciones y criterios de aceptación del 
+proyecto GoalShop. Sirve como referencia para desarrollo, QA, soporte y 
+futuros despliegues.
+ 1. Resumen ejecutivo
+ Objetivo: tienda online funcional para vender camisetas de fútbol (clubes y 
+selecciones) con backend en PHP, frontend en React, base de datos 
+MySQL, administración completa, filtros avanzados e integración de pagos.
+ Estado: proyecto completo y listo para demo y producción.
+ Entregables clave:
+ Código del backend y frontend
+ Esquema y datos seed de la base de datos (schema.sql, seed.sql)
+ Panel de administración con CRUD
+ Integración de pagos Mercado Pago Sandbox) y compra por 
+WhatsApp
+ 2. Alcance
+ Incluye: catálogo con filtros, detalle de producto, carrito, checkout, 
+administración de productos e imágenes, gestión de pedidos, 
+autenticación, integración de pagos, SEO básico, responsive y 
+accesibilidad AA.
+ No incluye: logística de envíos, facturación electrónica, email transaccional 
+productivo, anti-fraude avanzado, multi-store.
+ 3. Arquitectura y stack
+ 1
+ PROYECTO DE FUTBOL
+Frontend: React  Vite, Tailwind CSS, SPA CSR, mobile-first.
+ Backend: PHP (estructura en capas), sesiones seguras, CSRF.
+ Base de datos: MySQL con modelo relacional.
+ Integraciones: Mercado Pago Sandbox), WhatsApp (deep link).
+ Infra sugerida: Nginx/Apache  PHPFPM para backend; CDN opcional para
+ assets; Node.js solo para tooling del frontend.
+ 4. Módulos y funcionalidades
+ 4.1 Público
+ Home con destacados
+ Catálogo con filtros y búsqueda
+ Filtros: País, Liga, Categoría, Color, Rango de precio
+ Paginación y ordenamiento
+ Detalle de producto
+ Galería de imágenes, talles y stock, metadatos (temporada, liga, país, 
+categoría, color)
+ Carrito y checkout
+ Gestión de talles y cantidades
+ Checkout Mercado Pago (sandbox)
+ Compra por WhatsApp con mensaje prearmado
+ 4.2 Administración
+ Login protegido por sesión
+ Dashboard con métricas básicas (productos, pedidos)
+ Productos
+ Listado con filtros y paginación
+ Formulario crear/editar
+ Carga y gestión de imágenes
+ Pedidos
+ 2
+ PROYECTO DE FUTBOL
+Listado con filtros
+ Detalle y cambio de estado
+ 5. API del backend (REST)
+ Endpoints principales (prefijo /api):
+ Autenticación
+ POST /auth/login
+ POST /auth/logout
+ GET /auth/me
+ Productos
+ GET /productos
+ GET /productos/:id
+ POST /productos
+ PUT /productos/:id
+ DELETE /productos/:id
+ Imágenes
+ POST /productos/:id/imagenes
+ DELETE /imagenes/:id
+ Pedidos
+ Notas:
+ GET /pedidos
+ GET /pedidos/:id
+ POST /pedidos
+ PUT /pedidos/:id
+ Paginación: parámetros page, pageSize
+ Filtros: país, liga, categoría, color, precioMin, precioMax, q (búsqueda)
+ Autenticación: cookie de sesión HttpOnly  CSRF token
+ 3
+ PROYECTO DE FUTBOL
+6. Modelo de datos (MySQL)
+ Tablas principales:
+ usuarios(id, email, hash_password, rol, created_at)
+ productos(id, nombre, slug, descripcion, precio, liga, pais, categoria, color, 
+temporada, stock_total, created_at, updated_at)
+ imagenes(id, producto_id, url, orden)
+ pedidos(id, estado, total, nombre_cliente, telefono, email, created_at, 
+updated_at)
+ pedido_items(id, pedido_id, producto_id, talle, cantidad, precio_unitario)
+ Índices y claves:
+ PK en todas las tablas id auto-incremental
+ FK imagenes.producto_id → 
+productos.id
+ FK pedido_items.pedido_id → 
+pedidos.id
+ FK pedido_items.producto_id → 
+productos.id
+ Índices recomendados: productos(slug), productos(precio), productos(liga, 
+pais), imagenes(producto_id)
+ 7. Seguridad y compliance
+ Sesiones con cookies HttpOnly y Secure
+ CSRF token en mutaciones
+ Hashing de contraseñas con algoritmo fuerte (p.ej., bcrypt/argon2
+ Validación y sanitización de entrada (backend)
+ CORS configurado para dominios permitidos
+ Subida de imágenes con validación de tipo y tamaño
+ Registros de auditoría mínimos: autenticación, creación/edición/eliminación 
+de recursos críticos
+ 8. Accesibilidad y UX
+ Diseño responsive mobile-first
+ 4
+ PROYECTO DE FUTBOL
+Contraste AA en paleta verde/negro/blanco/beige
+ Focus states visibles y navegación por teclado
+ Texto alternativo en imágenes de producto
+ Semántica HTML adecuada y roles ARIA donde aplique
+ 9. Performance y SEO
+ Frontend
+ División de código y lazy loading donde corresponda
+ Optimización de imágenes (tamaños y formatos adecuados)
+ Backend
+ Consultas parametrizadas y uso de índices
+ Caché ligera opcional para listados populares
+ SEO básico
+ Títulos y metadescripciones por ruta
+ Slugs legibles en productos
+ Sitemap mínimo: /, /catalogo, /producto/:slug
+ 10. Integraciones
+ Mercado Pago
+ Modo Sandbox, Checkout preferido Pro/Bricks según configuración)
+ Manejo de estados de pago y notificaciones según documentación del 
+proveedor
+ WhatsApp
+ Deep link con mensaje prellenado con resumen de ítems, total y 
+referencia de producto
+ 11. Criterios de aceptación
+  Filtros por País, Liga, Color y Precio con resultados correctos y rápidos
+  Admin crea/edita/borra productos, reflejado de inmediato en el catálogo
+ 5
+ PROYECTO DE FUTBOL
+ Página de producto muestra galería, talles, stock y CTA funcional
+  Flujo de compra por WhatsApp y checkout de Mercado Pago (sandbox) 
+finalizan correctamente
+  Base de datos exportable y reproducible con schema.sql y seed.sql
+ 12. Guía de instalación y ejecución (local)
+ Prerrequisitos
+ Node.js 18
+ PHP 8.1
+ MySQL 8
+ Backend
+  cd backend
+  Copiar .env.example a .env y completar variables de entorno DB_HOST, 
+DB_NAME, DB_USER, DB_PASS, APP_URL, COOKIE_SECRET, 
+MP_KEYS_SANDBOX
+  Importar database/schema.sql
+  Importar database/seed.sql
+  Iniciar servidor PHP (p.ej., php S 0.0.0.08000 o via servidor web)
+ Frontend
+  cd frontend
+  npm install
+  Configurar variables Vite si aplica VITE_API_BASE_URL, 
+VITE_MP_PUBLIC_KEY
+  npm run dev
+ Credenciales de prueba (solo entorno de demo)
+ Admin: 
+admin@goalshop.com / Admin123!
+ Recomendación: cambiarlas antes de producción
+ 13. Despliegue sugerido
+ 6
+ PROYECTO DE FUTBOL
+Backend: Nginx/Apache  PHPFPM, variables de entorno inyectadas, 
+HTTPS obligatorio
+ Frontend: build estático en CDN u origen web
+ Base de datos: MySQL administrado con backups automáticos diarios y 
+retención 14 días
+ Logs: acceso y aplicación, rotación y envío a agregador
+ 14. Observabilidad y registros
+ Logs de acceso y de aplicación en backend
+ Trazas de errores con IDs de correlación en respuestas 5xx
+ Métricas básicas: RPS, latencia p50/p95, tasa de error, tiempos de consulta 
+a DB
+ 15. Pruebas
+ Backend: pruebas de endpoints principales (auth, productos, pedidos) y de 
+seguridad básica CSRF, permisos)
+ Frontend: pruebas de render de componentes críticos y flujos de 
+carrito/checkout
+ Integraciones: pagos sandbox y deep links de WhatsApp
+ 16. Operación y soporte
+ Procedimiento de rollback: revertir a última build estable y restaurar backup 
+de DB si es necesario
+ Recuperación ante desastres: export de esquema y seeds + backups 
+automáticos
+ Lista de chequeo de release
+ Migraciones aplicadas
+ Variables de entorno definidas
+ Credenciales rotadas
+ Pruebas de humo en producción
+ 7
+ PROYECTO DE FUTBOL
+17. Roadmap propuesto
+ Autenticación de clientes y órdenes con tracking
+ Email/SMS transaccional
+ Variantes avanzadas por talle/stock por talla
+ Reseñas y calificaciones
+ Búsqueda full-text
+ Optimización SEO server-side SSR/SSG si se migra)
+ 18. Anexos
+ Paleta: verde, negro, blanco, beige
+ Terminología: CRUD, CSRF, CORS, Sandbox, SKU
+ Este documento consolida y formaliza el estado actual de GoalShop, orientado 
+a facilitar mantenimiento, escalabilidad y despliegues confiables.
+ 8
+ PROYECTO DE FUTBOL
